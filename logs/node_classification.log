@@ -1,0 +1,66 @@
+# ===========================================================================
+# Node classification on the Amazon Computers co-purchase graph
+#
+# Command : python src/train_nc.py --data-root F:\code_new\TNaLR\gnn\lagna_ecom\data_pyg
+# Date    : 2026-12-10 21:05 -> 21:10 (Asia/Shanghai)
+# Machine : laptop CPU only; torch 2.15.0+cpu, torch_geometric 2.8.1, Python 3.15.2
+# Split   : stratified 60/20/20, seed 0 -> train 8246 / val 2750 / test 2756
+# Output  : validation macro-F1 every 20 epochs; the last 4 lines are the test metrics
+#           reported in README.md
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+
+graph: 13752 nodes, 491722 directed edges, 767 features, 10 classes
+split: train 8246, val 2750, test 2756
+
+model                   accuracy  macro-F1
+  [MLP (no graph)] ep  20  loss 1.8176  val macro-F1 0.0546  (0s)
+  [MLP (no graph)] ep  40  loss 1.2750  val macro-F1 0.2087  (1s)
+  [MLP (no graph)] ep  60  loss 0.7761  val macro-F1 0.3570  (1s)
+  [MLP (no graph)] ep  80  loss 0.5516  val macro-F1 0.5303  (1s)
+  [MLP (no graph)] ep 100  loss 0.4213  val macro-F1 0.6172  (1s)
+  [MLP (no graph)] ep 120  loss 0.3323  val macro-F1 0.6960  (1s)
+  [MLP (no graph)] ep 140  loss 0.2707  val macro-F1 0.7220  (2s)
+  [MLP (no graph)] ep 160  loss 0.2222  val macro-F1 0.7427  (2s)
+  [MLP (no graph)] ep 180  loss 0.1862  val macro-F1 0.7346  (2s)
+  [MLP (no graph)] ep 200  loss 0.1549  val macro-F1 0.7341  (2s)
+MLP (no graph)            0.8117    0.7411
+  [GCN] ep  20  loss 1.8684  val macro-F1 0.0546  (3s)
+  [GCN] ep  40  loss 1.3323  val macro-F1 0.2622  (6s)
+  [GCN] ep  60  loss 0.7872  val macro-F1 0.4011  (9s)
+  [GCN] ep  80  loss 0.5453  val macro-F1 0.7336  (12s)
+  [GCN] ep 100  loss 0.4463  val macro-F1 0.8256  (15s)
+  [GCN] ep 120  loss 0.3868  val macro-F1 0.8454  (19s)
+  [GCN] ep 140  loss 0.3471  val macro-F1 0.8601  (22s)
+  [GCN] ep 160  loss 0.3174  val macro-F1 0.8679  (25s)
+  [GCN] ep 180  loss 0.2955  val macro-F1 0.8738  (28s)
+  [GCN] ep 200  loss 0.2787  val macro-F1 0.8798  (31s)
+GCN                       0.8995    0.8849
+  [GraphSAGE] ep  20  loss 1.7765  val macro-F1 0.0546  (7s)
+  [GraphSAGE] ep  40  loss 1.1156  val macro-F1 0.2652  (13s)
+  [GraphSAGE] ep  60  loss 0.6403  val macro-F1 0.5673  (20s)
+  [GraphSAGE] ep  80  loss 0.4115  val macro-F1 0.7863  (26s)
+  [GraphSAGE] ep 100  loss 0.3034  val macro-F1 0.8529  (33s)
+  [GraphSAGE] ep 120  loss 0.2315  val macro-F1 0.8805  (39s)
+  [GraphSAGE] ep 140  loss 0.1876  val macro-F1 0.8870  (46s)
+  [GraphSAGE] ep 160  loss 0.1524  val macro-F1 0.8863  (54s)
+  [GraphSAGE] ep 180  loss 0.1260  val macro-F1 0.8801  (61s)
+  [GraphSAGE] ep 200  loss 0.0999  val macro-F1 0.8768  (67s)
+GraphSAGE                 0.9009    0.8876
+  [Edge-message MPNN] ep  20  loss 1.7307  val macro-F1 0.0546  (15s)
+  [Edge-message MPNN] ep  40  loss 0.9224  val macro-F1 0.3378  (34s)
+  [Edge-message MPNN] ep  60  loss 0.5316  val macro-F1 0.5965  (49s)
+  [Edge-message MPNN] ep  80  loss 0.3939  val macro-F1 0.7742  (65s)
+  [Edge-message MPNN] ep 100  loss 0.3165  val macro-F1 0.8286  (80s)
+  [Edge-message MPNN] ep 120  loss 0.2652  val macro-F1 0.8628  (96s)
+  [Edge-message MPNN] ep 140  loss 0.2364  val macro-F1 0.8752  (111s)
+  [Edge-message MPNN] ep 160  loss 0.2133  val macro-F1 0.8833  (126s)
+  [Edge-message MPNN] ep 180  loss 0.1977  val macro-F1 0.8874  (142s)
+  [Edge-message MPNN] ep 200  loss 0.1912  val macro-F1 0.8889  (158s)
+  [Edge-message MPNN] ep 220  loss 0.1828  val macro-F1 0.8890  (174s)
+  [Edge-message MPNN] ep 240  loss 0.1777  val macro-F1 0.8899  (189s)
+  [Edge-message MPNN] ep 260  loss 0.1754  val macro-F1 0.8899  (204s)
+  [Edge-message MPNN] ep 280  loss 0.1757  val macro-F1 0.8894  (219s)
+  [Edge-message MPNN] ep 300  loss 0.1743  val macro-F1 0.8899  (235s)
+Edge-message MPNN         0.9017    0.8934

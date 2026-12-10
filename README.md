@@ -112,6 +112,20 @@ call signature or use Python 3.12/3.13. The MPNN in this repo does not use
 
 ---
 
+## Logs
+
+`logs/` holds the raw stdout of the full CPU run behind the numbers above (2026-12-10):
+
+| File | What it contains |
+|---|---|
+| `logs/node_classification.log` | MLP / GCN / GraphSAGE / edge-message MPNN, 200-300 epochs each, interleaved with a validation print every 20 epochs |
+| `logs/link_prediction.log` | common neighbour, MLP, MPNN + dot scorer, MPNN + edge-message scorer, under both negative distributions |
+
+Each file starts with the exact command, date, library versions, split sizes and negative
+sampling rules, so any quoted number can be traced back to one line of the log.
+
+---
+
 ## Files
 
 ```
@@ -119,6 +133,7 @@ src/data.py       dataset loading, feature normalisation, stratified / edge spli
 src/models.py     MLP, GCN, GraphSAGE, edge-message MPNN
 src/train_nc.py   node classification experiment
 src/train_lp.py   link prediction experiment + negative sampling
+logs/*.log        raw stdout of the full run quoted in the tables above
 ```
 
 ---

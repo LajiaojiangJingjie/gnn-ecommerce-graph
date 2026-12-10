@@ -1,0 +1,48 @@
+# ===========================================================================
+# Link prediction on the Amazon Computers co-purchase graph
+#
+# Command : python src/train_lp.py --data-root F:\code_new\TNaLR\gnn\lagna_ecom\data_pyg
+# Date    : 2026-12-10 21:10 -> 21:15 (Asia/Shanghai)
+# Machine : laptop CPU only; torch 2.15.0+cpu, torch_geometric 2.8.1, Python 3.15.2
+# Split   : undirected edges 85/5/10, seed 0 -> train 208982 / val 12293 / test 24586
+# Negatives: (a) uniform random node pairs
+#            (b) 2-hop: u -> neighbour w -> neighbour v, with (u,v) not a training edge
+# Output  : validation AUC every 50 steps; the last 5 lines are the test metrics
+#           reported in README.md
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+
+graph: 13752 nodes, 491722 directed edges
+split: train 208982, val 12293, test 24586 undirected edges
+building 2-hop hard negatives ...
+
+training MLP (no graph) ...
+  [mlp] step    1  loss 0.6937  val AUC 0.6705  (0s)
+  [mlp] step   50  loss 0.6200  val AUC 0.7182  (0s)
+  [mlp] step  100  loss 0.5866  val AUC 0.7457  (1s)
+  [mlp] step  150  loss 0.5742  val AUC 0.7577  (1s)
+
+training MPNN + dot scorer ...
+  [mpnn-dot] step    1  loss 0.6778  val AUC 0.8326  (1s)
+  [mpnn-dot] step   50  loss 0.6018  val AUC 0.8353  (18s)
+  [mpnn-dot] step  100  loss 0.5664  val AUC 0.8898  (37s)
+  [mpnn-dot] step  150  loss 0.5503  val AUC 0.9060  (55s)
+  [mpnn-dot] step  200  loss 0.5316  val AUC 0.9163  (74s)
+  [mpnn-dot] step  250  loss 0.5250  val AUC 0.9223  (92s)
+  [mpnn-dot] step  300  loss 0.5252  val AUC 0.9237  (112s)
+
+training MPNN + edge-message ...
+  [mpnn-edge] step    1  loss 0.6934  val AUC 0.4631  (1s)
+  [mpnn-edge] step   50  loss 0.5517  val AUC 0.8199  (29s)
+  [mpnn-edge] step  100  loss 0.4811  val AUC 0.8504  (58s)
+  [mpnn-edge] step  150  loss 0.4644  val AUC 0.8571  (87s)
+  [mpnn-edge] step  200  loss 0.4051  val AUC 0.8943  (117s)
+  [mpnn-edge] step  250  loss 0.3652  val AUC 0.9107  (146s)
+  [mpnn-edge] step  300  loss 0.3647  val AUC 0.9116  (178s)
+
+method                  random-neg AUC  hard-neg AUC
+Common neighbour                0.9617        0.7196
+MLP (no graph)                  0.7557        0.6678
+MPNN + dot scorer               0.9213        0.7190
+MPNN + edge-message             0.9106        0.7325
