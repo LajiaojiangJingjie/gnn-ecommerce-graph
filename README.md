@@ -1,5 +1,7 @@
 # E-commerce Graph Learning: co-purchase graph (Amazon Computers)
 
+![Results](assets/results.png)
+
 Node classification and link prediction on a **product co-purchase graph** with a
 hand-written edge-message passing network (no `torch_geometric.nn.MessagePassing`),
 plus a no-graph MLP baseline, GCN / GraphSAGE baselines, and a common-neighbour heuristic.
@@ -134,6 +136,8 @@ src/models.py     MLP, GCN, GraphSAGE, edge-message MPNN
 src/train_nc.py   node classification experiment
 src/train_lp.py   link prediction experiment + negative sampling
 logs/*.log        raw stdout of the full run quoted in the tables above
+scripts/make_figure.py   regenerates assets/results.png from the numbers above
+assets/results.png       the figure at the top of this README
 ```
 
 ---
