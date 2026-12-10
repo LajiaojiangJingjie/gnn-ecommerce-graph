@@ -18,25 +18,31 @@ The model is a migration of the message-passing skeleton from
 | MLP (features only, no graph) | 0.8117 | 0.7411 | 767-dim bag-of-words |
 | GCN | 0.8995 | 0.8849 | PyG `GCNConv` x2 |
 | GraphSAGE | 0.9009 | 0.8876 | PyG `SAGEConv` x2 |
-| **Edge-message MPNN (ours)** | **0.9031** | **0.8937** | symmetric norm + residual |
+| **Edge-message MPNN (ours)** | **0.9017** | **0.8934** | symmetric norm + residual |
 
 Gap between Accuracy and Macro-F1 (a proxy for how well rare classes are handled):
-MLP **7.06 pts** -> GCN 1.46 -> GraphSAGE 1.33 -> **ours 0.94**.
-The graph mostly helps the long tail: Macro-F1 gains 15.3 pts while Accuracy gains 9.1 pts.
+MLP **7.06 pts** -> GCN 1.46 -> GraphSAGE 1.33 -> **ours 0.83**.
+The graph mostly helps the long tail: Macro-F1 gains 15.2 pts while Accuracy gains 9.0 pts.
 
 ### Link prediction (test split, 85/5/10 over undirected edges)
 
 | Method | Random-negative AUC | 2-hop hard-negative AUC |
 |---|---|---|
-| Common neighbour (no training) | **0.9621** | **0.7237** |
-| MLP (features only) | 0.7834 | 0.6780 |
-| MPNN + dot-product scorer | 0.9100 | 0.6792 |
-| MPNN + edge-message scorer | 0.9385 | 0.7105 |
+| Common neighbour (no training) | **0.9617** | **0.7196** |
+| MLP (features only) | 0.7557 | 0.6678 |
+| MPNN + dot-product scorer | **0.9213** | 0.7190 |
+| MPNN + edge-message scorer | 0.9106 | **0.7325** |
+
+**On split sensitivity.** The two MPNN scorers are within noise of each other on this task.
+An earlier run on a different (unseeded) split gave 0.9385 for the edge-message scorer and
+0.9100 for the dot product, i.e. the ordering flipped. So "edge-message scorer beats dot
+product" is *not* established by these experiments. What *is* established is the gap to the
+no-graph MLP: it held on both splits (0.9385 vs 0.7834, and 0.9213 vs 0.7557).
 
 **Finding:** on this graph the existence of an edge is almost determined by "do the two
-products share a neighbour"; a zero-training heuristic reaches AUC 0.9621 under randomly
+products share a neighbour"; a zero-training heuristic reaches AUC 0.9617 under randomly
 sampled negatives. Under 2-hop hard negatives (u -> neighbour w -> neighbour v, not an edge)
-every method drops to <= 0.72. The evaluation protocol matters more than the model choice here.
+every method drops to <= 0.73. The evaluation protocol matters more than the model choice here.
 
 ---
 
